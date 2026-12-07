@@ -25,6 +25,8 @@ teach each one from a single 4 s hold.
                                           └── libresv (reservoir engine), model store
 ```
 
+**Video:** https://youtu.be/iuR0B5oHzgQ
+
 > Research software, not a medical device. It is not validated for clinical use.
 
 ## Results
