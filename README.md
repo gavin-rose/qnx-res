@@ -56,7 +56,7 @@ Neither decoder is a safe "do nothing" detector yet: at practical cut-offs, both
 fire on a large share of untrained movements. The full study, including the controls
 that tie the gains to the reservoir's dynamics, is in the preprint: *When does
 reservoir computing help myoelectric control? Sparse-electrode, cross-day gesture decoding
-and rejection of untrained movement* (link to follow when posted).
+and rejection of untrained movement* (Zenodo, [doi:10.5281/zenodo.24958043](https://doi.org/10.5281/zenodo.24958043)).
 
 ## Run it (QEMU)
 
