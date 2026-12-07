@@ -1,0 +1,2 @@
+# Reservoir Lab payload (binaries, web UI), unpacked by post_start.custom.
+[perms=644] resv.tgz=local/resv.tgz

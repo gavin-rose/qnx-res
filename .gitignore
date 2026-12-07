@@ -1,0 +1,14 @@
+/build/
+/targets/
+.DS_Store
+/datasets/
+
+# local research archive: experiments, old tools and dashboards (not part of Grip Lab)
+/research/
+
+# hackathon submission drafts (video script, Devpost text)
+/submission/
+
+# exploratory reservoir studies on other datasets (Mac only, not part of Grip Lab)
+/explore/
+/paper/

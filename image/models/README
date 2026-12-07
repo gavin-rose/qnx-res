@@ -1,0 +1,10 @@
+Trained models seeded into resvd's model store (/data/var/resv) at boot.
+
+grip-p14.model: Grip Lab reservoir for GRABMyo participant 14, trained on day 1 by
+resv-grip --demo on the QNX target itself (so the reservoir weights match bit for bit).
+To regenerate: boot an image without it, wait for "day 2, not recalibrated" in the
+Grip Lab tab, then copy /data/var/resv/grip-p14.model off the target into this folder.
+
+grip-p14-open.model: the teach & reject pair, trained on day 1 without the untaught grips
+(Thumb extension, Wrist extension, Forearm pronation) by resv-grip --demo on the QNX target.
+Regenerate the same way: copy /data/var/resv/grip-p14-open.model off the target.

@@ -1,0 +1,26 @@
+# Grip Lab: unpack the payload fresh on every boot, start resvd and the grip demo.
+echo "RESV: unpacking payload"
+rm -rf /data/resv
+mkdir -p /data/resv /data/var
+(cd /data/resv && tar xzf /data/resv.tgz)
+export PATH=$PATH:/data/resv/bin
+
+echo "RESV: engine self-test"
+/data/resv/bin/test_engine
+echo "RESV-SELFTEST exit=$?"
+
+if [ -x /data/resv/bin/resvd ]; then
+    echo "RESV: starting resvd"
+    # model store: trained readouts survive reboots; seed it with models shipped in the image
+    mkdir -p /data/var/resv
+    for m in /data/resv/models/*.model; do
+        [ -f "$m" ] && [ ! -f "/data/var/resv/$(basename "$m")" ] && cp "$m" /data/var/resv/
+    done
+    (/data/resv/bin/resvd -w /data/resv/web -s /data/var/resv </dev/null >/data/var/resvd.log 2>&1 &)
+fi
+# Grip Lab: trains both decoders on day 1, then waits for commands from the dashboard
+if [ -x /data/resv/bin/resv-grip ] && [ -f /data/resv/datasets/emg-grip-p14.bin ]; then
+    echo "RESV: starting grip demo"
+    (cd /data/resv && sleep 2 && /data/resv/bin/resv-grip --demo --pack=/data/resv/datasets/emg-grip-p14.bin </dev/null >/data/var/grip.log 2>&1 &)
+fi
+echo "RESV-READY"
