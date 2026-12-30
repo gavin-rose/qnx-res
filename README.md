@@ -180,3 +180,6 @@ are cited in the results and are not redistributed.
 ## License
 
 Apache-2.0, see [LICENSE](LICENSE). The GRABMyo data used by the demo is CC BY 4.0 (see Data above).
+
+## AI assistance
+Claude (Anthropic) helped write the documentation for this project.
